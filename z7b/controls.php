@@ -1,0 +1,1 @@
+<div class="tools"><button type="button" id="start">Połącz</button> <button type="button" id="stop">Rozłącz</button> <span id="state" class="state">Łączenie…</span><br><span class="note">Ostatni odczyt: <span id="last">—</span></span></div>

@@ -1,0 +1,15 @@
+# Konfiguracja zawierająca dane dostępowe
+config.php
+config.local.php
+.env
+.env.*
+!.env.example
+# Pliki użytkowników i dane generowane przez aplikację
+/storage/**
+!/storage/**/
+!/storage/**/index.html
+!/storage/.htaccess
+# Lokalne kopie i logi
+*.log
+*.bak
+*.zip

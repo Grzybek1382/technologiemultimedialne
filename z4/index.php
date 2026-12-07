@@ -1,0 +1,12 @@
+<?php
+require __DIR__.'/../_app/bootstrap.php';must_login('z4/login.php');
+$mine=admin()?'':' WHERE user_id='.uid();
+$stats=run('SELECT COUNT(*) AS total,COALESCE(SUM(status="down"),0) AS down,COALESCE(SUM(fail_count),0) AS fails FROM monitors'.$mine)->fetch();
+$users=admin()?(int)run('SELECT COUNT(*) FROM users')->fetchColumn():0;
+page_start('Zadanie 4 – Monitoring','z4',true);
+echo '<h1>Zadanie 4 (z4) - Monitorowanie usług w sieciach IP</h1><p>Zalogowany jako: <b>'.e(user()['username']).'</b> '.(admin()?'<span class="tag" style="background:#efc400;color:#111">administrator</span>':'').' &nbsp;|&nbsp; <a href="'.e(url('index.php')).'">← Powrót do listy zadań</a></p>';
+echo '<div class="stats"><div class="stat blue"><div class="count" id="dash-total">'.e($stats['total']).'</div><small>monitorowane usługi</small></div><div class="stat red"><div class="count" id="dash-down">'.e($stats['down']).'</div><small>aktualnie w awarii</small></div><div class="stat"><div class="count" id="dash-fails">'.e($stats['fails']).'</div><small>łączne nieudane próby</small></div>';
+if(admin())echo '<div class="stat green"><div class="count">'.$users.'</div><small>użytkownicy portalu</small></div>';echo '</div>';
+echo '<h2>Funkcje aplikacji</h2><ul class="features"><li><b>1. <a href="'.e(url('z4/monitor.php')).'">Lista monitorowanych usług</a></b> – sprawdzanie dostępności hostów/portów (DNS + rzeczywista odpowiedź usługi), automatyczne odświeżanie co 10 s, ikony SVG i dźwięk awarii</li><li><b>2. <a href="'.e(url('z4/dodaj1.php')).'">Dodaj host / port</a></b> – formularz dodający nową usługę do monitorowania (INSERT)</li><li><b>3. <a href="'.e(url('z4/kasuj1.php')).'">Usuń host / port</a></b> – formularz usuwający usługę z monitorowania (DELETE)</li><li><b>4. <a href="'.e(url('z4/goscie.php')).'">Goście portalu</a></b> – rejestr wizyt (templatka z3)</li>';
+if(admin())echo '<li><b>5. <a href="'.e(url('z4/staff.php')).'">Pracownicy</a></b> – przypisywanie hostów do pracowników odpowiedzialnych za utrzymanie (tylko admin)</li>';
+echo '</ul><p class="small muted"><a href="'.e(url('z4/test.php')).'">Test fsockopen()</a> · <a href="'.e(url('z4/index1.php')).'">Lista usług (index1.php)</a></p><div class="alert">'.(admin()?'Jako administrator widzisz usługi <b>wszystkich</b> użytkowników. Zwykły użytkownik widzi wyłącznie swoje hosty.':'Widzisz wyłącznie hosty przypisane do Twojego konta (kolumna <code>user_id</code>).').'</div>';echo '<script>window.MON_URL='.json_encode(url('z4/check.php')).';</script>';page_end('z4');

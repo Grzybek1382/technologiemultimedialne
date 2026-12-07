@@ -1,0 +1,13 @@
+/* Zadanie 2: Bootstrap 5.3 i styl zgodny z laboratorium. */
+body.z2-body{min-height:100vh;background:#ffffe6;color:#151515;font-size:13px;font-family:Arial,Helvetica,sans-serif;margin:0}
+.z2-navbar{min-height:35px;padding:0 4px;font-size:14px;--bs-navbar-brand-margin-end:0}
+.z2-navbar .container-fluid{padding:0 3px}
+.z2-navbar .z2-brand,.z2-navbar .nav-link{font-size:14px;font-weight:400;color:#cdd6e9;line-height:17px;padding:9px 8px}
+.z2-navbar .z2-brand:hover,.z2-navbar .nav-link:hover{color:white}
+.z2-navbar .dropdown-item{font-size:14px;padding:7px 12px}
+.z2-content{padding:4px 0 0;margin:0;min-height:20px}
+.z2-content p{margin:4px 4px 2px}
+.z2-content h1{font-size:20px;font-weight:400;margin:10px 8px}
+.z2-content .z2-welcome{margin:8px}
+.z2-footer{margin:0 1px;border:1px solid #0d6efd;background:#f8f9fa;padding:2px 9px;line-height:13px;min-height:19px;font-size:10px;color:green}
+@media(max-width:991.98px){.z2-navbar .navbar-toggler{font-size:12px;padding:3px 6px;margin:3px 5px}.z2-navbar .nav-link{padding:8px}.z2-navbar .dropdown-menu{border:none;background:#fff}}
